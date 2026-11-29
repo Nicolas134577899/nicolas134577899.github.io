@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f0">
+  <title>Nicolas Leroi — Développeur web</title>
+  <meta name="description" content="Portfolio de Nicolas Leroi, développeur web à Thonon-les-Bains. Explorez trois projets personnels autour du son, du temps et de la météo.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preload" href="roboto-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="demo.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Aller au contenu</a>
+  <header class="masthead" id="accueil">
+    <div class="wrap topbar">
+      <a class="signature" href="#accueil" aria-label="Nicolas Leroi, accueil"><span class="brand-mark" aria-hidden="true">N<span>.</span></span><span>Nicolas Leroi</span></a>
+      <nav aria-label="Navigation principale">
+        <a class="toplink" href="#projets">Projets</a>
+        <a class="toplink" href="#parcours">À propos</a>
+        <a class="top-contact" href="#contact">Me contacter <span class="arr ne" aria-hidden="true"></span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="principal">
+    <div class="hero-section">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> Portfolio personnel <span class="slash">/</span> 2026</p>
+          <h1 id="hero-title">Développeur<br>web<span class="cursor" aria-hidden="true"></span></h1>
+          <p class="intro">Moi, c’est <strong>Nicolas Leroi.</strong> Je conçois des interfaces à manipuler, pour mixer un morceau, lire l’heure ou regarder le ciel changer.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projets">Voir mes projets <span class="arr down" aria-hidden="true"></span></a>
+            <a class="textlink" href="#parcours">Mon parcours <span class="arr se" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <figure class="terminal">
+          <div class="terminal-top" aria-hidden="true"><span class="control-dots"><i></i><i></i><i></i></span><span>nicolas@atelier : ~</span><span class="code-mark">&lt;/&gt;</span></div>
+          <div class="terminal-photo"><img src="hero.webp" width="1511" height="1041" fetchpriority="high" alt="Un ordinateur rétro et son clavier, avec une invite de commande vert citron sur l’écran."></div>
+        </figure>
+      </section>
+    </div>
+    <section class="wrap projects" id="projets" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div><p class="eyebrow"><span aria-hidden="true" class="small-cross">✳</span> Sélection de travaux</p><h2 id="projects-title">Mes projets<span class="period">.</span></h2></div>
+        <span class="section-meta">3 démos interactives <span aria-hidden="true" class="arr down"></span></span>
+      </div>
+      <div class="project-grid">
+        <a class="project" href="#pulse" data-project="pulse">
+          <div class="cover cover-pulse"><img src="pulse.webp" width="800" height="480" alt="" loading="lazy"><span class="category">Audio</span></div>
+          <div class="project-info"><div><h3>Pulse Deck</h3><p>Une platine pour jouer avec le rythme.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
+        </a>
+        <a class="project" href="#cadran" data-project="cadran">
+          <div class="cover cover-cadran"><img src="cadran.webp" width="800" height="480" alt="" loading="lazy"><span class="category">Horlogerie</span></div>
+          <div class="project-info"><div><h3>Cadran ancien</h3><p>Une horloge analogique à personnaliser.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
+        </a>
+        <a class="project" href="#meteo" data-project="meteo">
+          <div class="cover cover-meteo"><img src="meteo.webp" width="800" height="480" alt="" loading="lazy"><span class="category">Météo</span></div>
+          <div class="project-info"><div><h3>Météo animée</h3><p>Trois ambiances pour donner vie au ciel.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
+        </a>
+      </div>
+    </section>
+    <section class="about" id="parcours" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div><p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> À propos</p><h2 id="about-title">De l’atelier<br> au web<span class="period">.</span></h2></div>
+        <div class="about-copy"><p>Dans l’industrie, j’ai appris à lire un plan, à régler une machine et à contrôler le résultat. Je retrouve ce goût du détail dans le développement web.</p><p>Avec mes projets personnels, je pars d’un usage concret. Sur une platine, je veux entendre le tempo changer dès que je touche le réglage. Sur une horloge, je veux pouvoir suivre la trotteuse d’un coup d’œil.</p><p class="location"><span class="pin" aria-hidden="true"></span> Thonon-les-Bains, Haute-Savoie</p></div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-layout">
+        <div><p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> Contact</p><h2 id="contact-title">Un projet en tête<span class="lime"> ?</span></h2></div>
+        <div class="contact-actions"><a class="btn primary" href="mailto:contact.nicolasleroi@gmail.com">M’écrire <span class="arr ne" aria-hidden="true"></span></a><span class="email">contact.nicolasleroi@gmail.com</span></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© 2026 Nicolas Leroi</span><a href="#accueil">Haut de page <span class="arr up" aria-hidden="true"></span></a></div></footer>
+  <dialog id="project-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head"><span class="eyebrow" id="detail-type">Projet personnel</span><button type="button" class="close-dialog" aria-label="Fermer le projet">×</button></div>
+    <div class="dialog-body"><h2 id="detail-title"></h2><p id="detail-copy"></p><div id="demo-host"></div><p id="detail-tech" class="detail-tech"></p></div>
+  </dialog>
+</body>
+</html>
