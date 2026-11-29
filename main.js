@@ -8,7 +8,7 @@
       intro: 'Lance une boucle, regarde tourner le disque et écoute ce qui change quand tu touches au tempo ou à l’écho.',
       mount: window.mountDeckShowcase,
       views: [
-        { label: 'Platine', image: 'pulse-ecran-original.webp', alt: 'Capture de Pulse Deck sur Android, avec le bras de lecture entouré au cours d’un essai.', caption: 'Capture d’essai sur Android · détail du bras de lecture annoté, octobre 2026.' },
+        { label: 'Platine', image: 'pulse-platine-corrigee.webp', alt: 'Platine Pulse Deck sur Android. Le bras métallique relie le pivot à la cellule posée sur le disque.', caption: 'Pulse Deck sur Android · capture d’octobre 2026, retouchée pour présenter le bras de lecture.' },
         { label: 'Effets', image: 'pulse-effets-originaux.webp', alt: 'Commandes Beatgrid, Steel et Gate, avec quatre boutons de gate et la durée en temps.', caption: 'Détail de l’interface d’origine · Beatgrid, Steel et Gate.' }
       ],
       heading: 'Mixer sur un téléphone',
