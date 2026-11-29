@@ -8,10 +8,10 @@
   <meta name="description" content="Portfolio de Nicolas Leroi, développeur web à Thonon-les-Bains. Explorez trois projets personnels autour du son, du temps et de la météo.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preload" href="roboto-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="demo.css">
-  <script defer src="demo.js"></script>
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="style.css?v=atelier-2">
+  <link rel="stylesheet" href="demo.css?v=atelier-2">
+  <script defer src="demo.js?v=atelier-2"></script>
+  <script defer src="main.js?v=atelier-2"></script>
 </head>
 <body>
   <a class="skip" href="#principal">Aller au contenu</a>
@@ -51,15 +51,15 @@
       <div class="project-grid">
         <a class="project" href="#pulse" data-project="pulse">
           <div class="cover cover-pulse"><img src="pulse.webp" width="800" height="480" alt="" loading="lazy"><span class="category">Audio</span></div>
-          <div class="project-info"><div><h3>Pulse Deck</h3><p>Une platine pour jouer avec le rythme.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
+          <div class="project-info"><div><h3>Pulse Deck</h3><p>Lance une boucle et règle le tempo.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
         </a>
         <a class="project" href="#cadran" data-project="cadran">
           <div class="cover cover-cadran"><img src="cadran.webp" width="800" height="480" alt="" loading="lazy"><span class="category">Horlogerie</span></div>
-          <div class="project-info"><div><h3>Cadran ancien</h3><p>Une horloge analogique à personnaliser.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
+          <div class="project-info"><div><h3>Cadran ancien</h3><p>Choisis la finition du cadran et sa trotteuse.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
         </a>
         <a class="project" href="#meteo" data-project="meteo">
           <div class="cover cover-meteo"><img src="meteo.webp" width="800" height="480" alt="" loading="lazy"><span class="category">Météo</span></div>
-          <div class="project-info"><div><h3>Météo animée</h3><p>Trois ambiances pour donner vie au ciel.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
+          <div class="project-info"><div><h3>Météo animée</h3><p>Du soleil aux averses, explore le ciel du Léman.</p></div><span class="open-arrow" aria-hidden="true"><span class="arr ne"></span></span></div>
         </a>
       </div>
     </section>
@@ -78,8 +78,27 @@
   </main>
   <footer><div class="wrap foot"><span>© 2026 Nicolas Leroi</span><a href="#accueil">Haut de page <span class="arr up" aria-hidden="true"></span></a></div></footer>
   <dialog id="project-dialog" aria-labelledby="detail-title">
-    <div class="dialog-head"><span class="eyebrow" id="detail-type">Projet personnel</span><button type="button" class="close-dialog" aria-label="Fermer le projet">×</button></div>
-    <div class="dialog-body"><h2 id="detail-title"></h2><p id="detail-copy"></p><div id="demo-host"></div><p id="detail-tech" class="detail-tech"></p></div>
+    <div class="experience-shell">
+      <nav class="experience-nav" aria-label="Navigation des projets">
+        <button type="button" class="projects-back" aria-label="Fermer le projet et revenir aux projets"><span aria-hidden="true">←</span> Mes projets</button>
+        <a class="project-next" id="next-project" href="#pulse">Projet suivant <span aria-hidden="true">→</span></a>
+      </nav>
+      <div class="experience-page">
+        <header class="experience-heading">
+          <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span><span id="detail-type"></span></p>
+          <h2 id="detail-title" tabindex="-1"></h2>
+          <p id="detail-copy"></p>
+        </header>
+        <div class="experience-views" role="tablist" aria-label="Vues du projet">
+          <button id="view-demo" type="button" role="tab" aria-selected="true" aria-controls="demo-panel">Essayer la démo</button>
+          <button id="view-origin" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="origin-panel">Voir l’original</button>
+        </div>
+        <section id="demo-panel" role="tabpanel" aria-labelledby="view-demo">
+          <div id="demo-host"></div>
+        </section>
+        <section id="origin-panel" role="tabpanel" aria-labelledby="view-origin" hidden></section>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>
