@@ -8,7 +8,7 @@
       intro: 'Lance une boucle, regarde tourner le disque et écoute ce qui change quand tu touches au tempo ou à l’écho.',
       mount: window.mountDeckShowcase,
       views: [
-        { label: 'Platine', image: 'pulse-platine-corrigee.webp', alt: 'Platine Pulse Deck sur Android. Le bras métallique relie le pivot à la cellule posée sur le disque.', caption: 'Pulse Deck sur Android · capture d’octobre 2026, retouchée pour présenter le bras de lecture.' },
+        { label: 'Platine', image: 'pulse-ecran-original.webp?v=bras-retouche', alt: 'Platine Pulse Deck sur Android. Le bras métallique relie le pivot à la cellule posée sur le disque.', caption: 'Pulse Deck sur Android · capture d’octobre 2026, retouchée pour présenter le bras de lecture.' },
         { label: 'Effets', image: 'pulse-effets-originaux.webp', alt: 'Commandes Beatgrid, Steel et Gate, avec quatre boutons de gate et la durée en temps.', caption: 'Détail de l’interface d’origine · Beatgrid, Steel et Gate.' }
       ],
       heading: 'Mixer sur un téléphone',
@@ -123,6 +123,8 @@
   function selectView(index) {
     const project = projects[activeKey];
     const showOrigin = index === 1;
+    const viewHash = '#' + activeKey + (showOrigin ? '/original' : '');
+    if (location.hash !== viewHash) history.replaceState(history.state, '', viewHash);
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
@@ -138,7 +140,9 @@
   }
 
   function syncProject() {
-    const key = location.hash.slice(1);
+    const route = location.hash.slice(1).split('/');
+    const key = route[0];
+    const viewIndex = route[1] === 'original' ? 1 : 0;
     if (!Object.hasOwn(projects, key)) {
       if (!dialog.open) return;
       clearDemo();
@@ -149,7 +153,10 @@
       opener = undefined;
       return;
     }
-    if (key === activeKey && dialog.open) return;
+    if (key === activeKey && dialog.open) {
+      if (tabs[viewIndex].getAttribute('aria-selected') !== 'true') selectView(viewIndex);
+      return;
+    }
     clearDemo();
     activeKey = key;
     const project = projects[key];
@@ -157,13 +164,13 @@
     document.querySelector('#detail-type').textContent = project.type + ' / Projet personnel';
     document.querySelector('#detail-copy').textContent = project.intro;
     const nextKey = keys[(keys.indexOf(key) + 1) % keys.length];
-    next.href = '#' + nextKey;
+    next.href = document.querySelector('a[data-project="' + nextKey + '"]').hash;
     next.setAttribute('aria-label', 'Projet suivant : ' + projects[nextKey].title);
     dialog.dataset.project = key;
     origin.replaceChildren();
     if (!dialog.open) dialog.showModal();
     document.body.classList.add('modal-open');
-    selectView(0);
+    selectView(viewIndex);
     dialog.scrollTop = 0;
     title.focus({preventScroll: true});
   }
